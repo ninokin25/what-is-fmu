@@ -33,7 +33,7 @@ FMU（Functional Mock-up Unit）初学者向けのチュートリアルです。
 | [第7章](docs/07-two-fmu-cosim.md) | 複数FMUの連成 | 自作マスタでプラントFMU＋コントローラFMUを回す |
 | [第8章](docs/08-mini-sils.md) | 仕上げ：モータ制御SILS | プラントFMU＋制御ロジック＋テストハーネス＋合否判定 |
 
-付録：[用語集](docs/glossary.md)
+付録：[用語集](docs/glossary.md)／[1つのECUソフトを複数プラットフォームで評価する設計](docs/appendix-multi-platform.md)（実務編：SIL Kit / VEOS 対応の glue layer 自動生成）
 
 ## 環境構築
 

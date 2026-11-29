@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="'Noto Sans CJK JP','Hiragino Sans',sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424242"/></marker></defs>
+<rect x="0" y="0" width="1280" height="640" fill="white"/>
+<text x="640" y="52" font-size="27" font-weight="bold" fill="#212121" text-anchor="middle">1つのECUソフトを複数プラットフォームで評価する</text>
+<text x="640" y="82" font-size="16" fill="#616161" text-anchor="middle">本体は1つ。プラットフォームとの接続だけを自動生成する</text>
+
+<!-- Test / scenario -->
+<rect x="260" y="104" width="760" height="62" rx="8" fill="#E8E8E8" stroke="#9E9E9E" stroke-width="1.5"/>
+<text x="640" y="130" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">テスト / シナリオ / プラント FMU</text>
+<text x="640" y="154" font-size="14" fill="#616161" text-anchor="middle">同じシナリオ・同じ合否基準をどの基盤でも流す</text>
+
+<!-- Platform runtime -->
+<rect x="260" y="192" width="760" height="62" rx="8" fill="#E8E8E8" stroke="#9E9E9E" stroke-width="1.5"/>
+<text x="640" y="218" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">プラットフォーム実行基盤（作らない）</text>
+<text x="640" y="242" font-size="14" fill="#616161" text-anchor="middle">SIL Kit 仮想時刻 / dSPACE VEOS / Simulink / 実ECU … 時間と通信はここが支配する</text>
+
+<!-- Glue layer -->
+<rect x="260" y="280" width="760" height="118" rx="8" fill="#C8E6C9" stroke="#66BB6A" stroke-width="1.5"/>
+<text x="640" y="306" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">Glue Layer（自動生成・ここだけプラットフォーム依存）</text>
+<rect x="284" y="318" width="348" height="62" rx="6" fill="#FFFFFF" stroke="#66BB6A" stroke-width="1.5"/>
+<text x="458" y="344" font-size="16" font-weight="bold" fill="#212121" text-anchor="middle">SIL Kit 向けアダプタ</text>
+<text x="458" y="367" font-size="13" fill="#616161" text-anchor="middle">ネイティブ Participant として参加</text>
+<rect x="648" y="318" width="348" height="62" rx="6" fill="#FFFFFF" stroke="#66BB6A" stroke-width="1.5"/>
+<text x="822" y="344" font-size="16" font-weight="bold" fill="#212121" text-anchor="middle">VEOS 向けアダプタ</text>
+<text x="822" y="367" font-size="13" fill="#616161" text-anchor="middle">FMU / V-ECU として書き出す</text>
+
+<!-- Port interface -->
+<rect x="260" y="424" width="760" height="62" rx="8" fill="#BBDEFB" stroke="#64B5F6" stroke-width="1.5"/>
+<text x="640" y="450" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">Port Interface（単一の正本）</text>
+<text x="640" y="474" font-size="14" fill="#424242" text-anchor="middle">信号辞書 / ARXML — 入出力信号・パラメータ・タスク周期</text>
+
+<!-- Application -->
+<rect x="260" y="512" width="760" height="62" rx="8" fill="#C8E6C9" stroke="#66BB6A" stroke-width="1.5"/>
+<text x="640" y="538" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">Application（プラットフォーム非依存）</text>
+<text x="640" y="562" font-size="14" fill="#424242" text-anchor="middle">制御ロジックのみ。FMI も SIL Kit API も知らない</text>
+
+<!-- Arrows -->
+<line x1="640" y1="166" x2="640" y2="192" stroke="#424242" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="254" x2="640" y2="280" stroke="#424242" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="398" x2="640" y2="424" stroke="#424242" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="486" x2="640" y2="512" stroke="#424242" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- Legend -->
+<text x="260" y="612" font-size="14" fill="#616161">緑：この設計で作る部分　　青：正本（1か所だけ）　　グレー：既存ツール・提供物</text>
+<text x="1020" y="612" font-size="14" fill="#616161" text-anchor="end">FMI は出力形式の一つ</text>
+</svg>

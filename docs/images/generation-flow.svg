@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" font-family="'Noto Sans CJK JP','Hiragino Sans',sans-serif">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424242"/></marker>
+<marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565C0"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="760" fill="white"/>
+<text x="640" y="48" font-size="27" font-weight="bold" fill="#212121" text-anchor="middle">Glue Layer の自動生成フロー</text>
+<text x="640" y="78" font-size="16" fill="#616161" text-anchor="middle">正本は1つ。マッピングとテンプレートを差し替えるだけで、出力先プラットフォームが増える</text>
+
+<!-- Column labels -->
+<text x="190" y="112" font-size="15" font-weight="bold" fill="#616161" text-anchor="middle">入力（人が管理する）</text>
+<text x="565" y="112" font-size="15" font-weight="bold" fill="#616161" text-anchor="middle">生成器</text>
+<text x="985" y="112" font-size="15" font-weight="bold" fill="#616161" text-anchor="middle">出力（生成物・手で直さない）</text>
+
+<!-- Inputs -->
+<rect x="40" y="128" width="300" height="84" rx="10" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+<text x="190" y="160" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">interface.yaml</text>
+<text x="190" y="184" font-size="14" fill="#424242" text-anchor="middle">Port Interface の正本</text>
+<text x="190" y="202" font-size="13" fill="#616161" text-anchor="middle">信号・型・単位・レンジ・周期</text>
+
+<rect x="40" y="232" width="300" height="84" rx="10" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<text x="190" y="264" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">signal_map_&lt;基盤&gt;.yaml</text>
+<text x="190" y="288" font-size="14" fill="#424242" text-anchor="middle">基盤別マッピング × N</text>
+<text x="190" y="306" font-size="13" fill="#616161" text-anchor="middle">Topic名 / FMU変数・VR / バス</text>
+
+<rect x="40" y="336" width="300" height="84" rx="10" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<text x="190" y="368" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">テンプレート × N</text>
+<text x="190" y="392" font-size="14" fill="#424242" text-anchor="middle">silkit.jinja / fmu.jinja など</text>
+<text x="190" y="410" font-size="13" fill="#616161" text-anchor="middle">+ modelDescription.xml 雛形</text>
+
+<rect x="40" y="440" width="300" height="84" rx="10" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<text x="190" y="472" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">アプリ本体（C）</text>
+<text x="190" y="496" font-size="14" fill="#424242" text-anchor="middle">app_init / app_step_10ms …</text>
+<text x="190" y="514" font-size="13" fill="#616161" text-anchor="middle">プラットフォーム非依存・不変</text>
+
+<!-- Generator -->
+<rect x="440" y="180" width="250" height="210" rx="12" fill="#FFF3E0" stroke="#EF6C00" stroke-width="2"/>
+<text x="565" y="216" font-size="20" font-weight="bold" fill="#212121" text-anchor="middle">生成器</text>
+<text x="565" y="242" font-size="15" fill="#424242" text-anchor="middle">Python + Jinja2</text>
+<text x="565" y="276" font-size="14" fill="#424242" text-anchor="middle">① 正本 × マッピングを結合</text>
+<text x="565" y="302" font-size="14" fill="#424242" text-anchor="middle">② テンプレートへ流し込む</text>
+<text x="565" y="328" font-size="14" fill="#424242" text-anchor="middle">③ glue ソースを出力</text>
+<text x="565" y="362" font-size="13" fill="#616161" text-anchor="middle">アプリと一緒にバージョン管理</text>
+
+<rect x="440" y="410" width="250" height="84" rx="10" fill="#FFECB3" stroke="#EF6C00" stroke-width="1.5"/>
+<text x="565" y="442" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">生成時チェック</text>
+<text x="565" y="466" font-size="13.5" fill="#424242" text-anchor="middle">未マッピング信号 / 型・単位不一致</text>
+<text x="565" y="484" font-size="13.5" fill="#424242" text-anchor="middle">レンジ外の初期値 → エラーで止める</text>
+
+<!-- Outputs SIL Kit -->
+<rect x="790" y="128" width="200" height="84" rx="10" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="890" y="160" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">glue_silkit.cpp</text>
+<text x="890" y="184" font-size="13.5" fill="#424242" text-anchor="middle">Participant 登録</text>
+<text x="890" y="202" font-size="13.5" fill="#424242" text-anchor="middle">仮想時刻 → step 呼出</text>
+
+<rect x="1010" y="128" width="230" height="84" rx="10" fill="#E8E8E8" stroke="#9E9E9E" stroke-width="1.5"/>
+<text x="1125" y="160" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">SIL Kit Participant</text>
+<text x="1125" y="184" font-size="13.5" fill="#424242" text-anchor="middle">実行物</text>
+<text x="1125" y="202" font-size="13.5" fill="#616161" text-anchor="middle">ネイティブ接続（FMU化しない）</text>
+
+<!-- Outputs VEOS -->
+<rect x="790" y="252" width="200" height="84" rx="10" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="890" y="284" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">glue_fmi.c</text>
+<text x="890" y="308" font-size="13.5" fill="#424242" text-anchor="middle">DoStep → step 呼出</text>
+<text x="890" y="326" font-size="13.5" fill="#424242" text-anchor="middle">+ modelDescription.xml</text>
+
+<rect x="1010" y="252" width="230" height="84" rx="10" fill="#E8E8E8" stroke="#9E9E9E" stroke-width="1.5"/>
+<text x="1125" y="284" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">ECU .fmu</text>
+<text x="1125" y="308" font-size="13.5" fill="#424242" text-anchor="middle">パッケージ化した FMU</text>
+<text x="1125" y="326" font-size="13.5" fill="#616161" text-anchor="middle">VEOS へインポート</text>
+
+<!-- New platform note -->
+<rect x="790" y="376" width="450" height="62" rx="10" fill="none" stroke="#9E9E9E" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="1015" y="402" font-size="15" font-weight="bold" fill="#424242" text-anchor="middle">基盤を増やすとき</text>
+<text x="1015" y="424" font-size="13.5" fill="#616161" text-anchor="middle">マッピング + テンプレートを追加するだけ（アプリは不変）</text>
+
+<!-- Arrows inputs -> generator -->
+<path d="M340,170 L432,230" stroke="#1565C0" stroke-width="2.2" fill="none" marker-end="url(#arrB)"/>
+<path d="M340,274 L432,274" stroke="#424242" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<path d="M340,378 L432,330" stroke="#424242" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<line x1="565" y1="390" x2="565" y2="402" stroke="#424242" stroke-width="2" marker-end="url(#arr)"/>
+
+<!-- Arrows generator -> outputs -->
+<path d="M690,230 L782,180" stroke="#2E7D32" stroke-width="2.2" fill="none" marker-end="url(#arrG)"/>
+<path d="M690,300 L782,294" stroke="#2E7D32" stroke-width="2.2" fill="none" marker-end="url(#arrG)"/>
+<line x1="990" y1="170" x2="1002" y2="170" stroke="#424242" stroke-width="2.2" marker-end="url(#arr)"/>
+<line x1="990" y1="294" x2="1002" y2="294" stroke="#424242" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="890" y="242" font-size="13" fill="#616161" text-anchor="middle">コンパイル →</text>
+<text x="890" y="366" font-size="13" fill="#616161" text-anchor="middle">コンパイル＋梱包 →</text>
+
+<!-- App -> outputs (link/compile) -->
+<path d="M340,482 L400,482 L400,545 L770,545 L770,212 L782,196" stroke="#2E7D32" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#arrG)"/>
+<path d="M770,545 L770,336 L782,320" stroke="#2E7D32" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#arrG)"/>
+<text x="585" y="535" font-size="13.5" fill="#2E7D32" text-anchor="middle">アプリ本体は両方の実行物へそのままリンクされる</text>
+
+<!-- CI feedback -->
+<rect x="240" y="580" width="800" height="84" rx="10" fill="#F3E5F5" stroke="#8E24AA" stroke-width="1.5"/>
+<text x="640" y="612" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">CI：プラットフォーム間の結果一致チェック</text>
+<text x="640" y="638" font-size="14" fill="#424242" text-anchor="middle">同じ入力ベクトルを SIL Kit 版 / VEOS 版へ流し、出力が許容誤差内か自動判定</text>
+<text x="640" y="656" font-size="13" fill="#616161" text-anchor="middle">食い違ったら生成物ではなく、正本・マッピング・テンプレートを直す</text>
+<path d="M1125,336 L1125,540 L1048,580" stroke="#424242" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M1125,212 L1125,540" stroke="#424242" stroke-width="1.8" fill="none" stroke-dasharray="6 5"/>
+<path d="M155,524 L155,540 L232,580" stroke="#424242" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+
+<text x="640" y="716" font-size="14" fill="#616161" text-anchor="middle">緑：作る部分　青：正本　橙：生成の仕組み　グレー：既存ツール・実行物　紫：検証</text>
+</svg>

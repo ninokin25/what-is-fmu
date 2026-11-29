@@ -15,6 +15,8 @@ plantuml -tsvg docs/images/architecture.puml
 - [学習ロードマップ](images/roadmap.svg)：章を進めるごとに作れる部品が増えていく様子（README 冒頭にも掲載）
 - [FMU の中身](images/fmu-contents.svg)：.fmu パッケージの内部構成（[第2章](02-anatomy-of-fmu.md)）
 - [モータ制御SILS のデータフロー](images/sils-dataflow.svg)：第8章の信号の流れと周期（[第8章](08-mini-sils.md)）
+- [複数プラットフォーム対応のアーキテクチャ](images/multi-platform.svg)：1つのECUソフトを SIL Kit / VEOS 等で評価する層構造（[付録](appendix-multi-platform.md)）
+- [Glue Layer の自動生成フロー](images/generation-flow.svg)：Port Interface の正本から各基盤向けアダプタを生成する流れ（[付録](appendix-multi-platform.md)）
 
 ## 部品と章の対応
 
