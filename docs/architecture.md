@@ -10,6 +10,12 @@
 plantuml -tsvg docs/images/architecture.puml
 ```
 
+## その他の図
+
+- [学習ロードマップ](images/roadmap.svg)：章を進めるごとに作れる部品が増えていく様子（README 冒頭にも掲載）
+- [FMU の中身](images/fmu-contents.svg)：.fmu パッケージの内部構成（[第2章](02-anatomy-of-fmu.md)）
+- [モータ制御SILS のデータフロー](images/sils-dataflow.svg)：第8章の信号の流れと周期（[第8章](08-mini-sils.md)）
+
 ## 部品と章の対応
 
 | 部品 | 種別 | 対応する章 | 実装場所 |

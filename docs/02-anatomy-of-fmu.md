@@ -10,6 +10,8 @@
 
 `.fmu` ファイルは ZIP 形式です。拡張子を `.zip` に変えれば、普通のアーカイブとして中身を覗けます。典型的な構成は次のとおりです。
 
+![FMU の中身](images/fmu-contents.svg)
+
 ```text
 example.fmu
 ├── modelDescription.xml   … モデルの「仕様書」。変数一覧や対応する FMI の型が書かれる

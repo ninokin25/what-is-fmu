@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="430" viewBox="0 0 1280 430" font-family="'Noto Sans CJK JP','Hiragino Sans',sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424242"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565C0"/></marker></defs>
+<rect x="0" y="0" width="1280" height="430" fill="white"/>
+<text x="640" y="52" font-size="27" fill="#212121" text-anchor="middle" font-weight="bold">学習ロードマップ：章を進めるごとに、作れる部品が増えていく</text>
+<rect x="36" y="92" width="216" height="208" rx="16" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<circle cx="144" cy="128" r="21" fill="#2E7D32" stroke="none"/>
+<text x="144" y="136" font-size="22" fill="white" text-anchor="middle" font-weight="bold">1</text>
+<text x="144" y="182" font-size="30" fill="#17351A" text-anchor="middle" font-weight="bold">知る</text>
+<text x="144" y="214" font-size="19" fill="#2E7D32" text-anchor="middle" font-weight="bold">第1・2章</text>
+<text x="144" y="246" font-size="16.5" fill="#212121" text-anchor="middle" font-weight="normal">FMUとは何かを知り</text>
+<text x="144" y="268" font-size="16.5" fill="#212121" text-anchor="middle" font-weight="normal">中身を解剖する</text>
+<rect x="50" y="316" width="188" height="40" rx="20" fill="white" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="144" y="342" font-size="15.5" fill="#17351A" text-anchor="middle" font-weight="bold">＋ 土台の理解</text>
+<line x1="258" y1="196" x2="288" y2="196" stroke="#424242" stroke-width="3.5" marker-end="url(#arr)"/>
+<rect x="280" y="92" width="216" height="208" rx="16" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<circle cx="388" cy="128" r="21" fill="#2E7D32" stroke="none"/>
+<text x="388" y="136" font-size="22" fill="white" text-anchor="middle" font-weight="bold">2</text>
+<text x="388" y="182" font-size="30" fill="#17351A" text-anchor="middle" font-weight="bold">使う</text>
+<text x="388" y="214" font-size="19" fill="#2E7D32" text-anchor="middle" font-weight="bold">第3〜5章</text>
+<text x="388" y="246" font-size="16.5" fill="#212121" text-anchor="middle" font-weight="normal">提供 FMU を実行し</text>
+<text x="388" y="268" font-size="16.5" fill="#212121" text-anchor="middle" font-weight="normal">ME / CS・入出力を掴む</text>
+<rect x="294" y="316" width="188" height="40" rx="20" fill="white" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="388" y="342" font-size="15.5" fill="#17351A" text-anchor="middle" font-weight="bold">＋ 提供 FMU の実行</text>
+<line x1="502" y1="196" x2="532" y2="196" stroke="#424242" stroke-width="3.5" marker-end="url(#arr)"/>
+<rect x="524" y="92" width="216" height="208" rx="16" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<circle cx="632" cy="128" r="21" fill="#2E7D32" stroke="none"/>
+<text x="632" y="136" font-size="22" fill="white" text-anchor="middle" font-weight="bold">3</text>
+<text x="632" y="182" font-size="30" fill="#17351A" text-anchor="middle" font-weight="bold">作る</text>
+<text x="632" y="214" font-size="19" fill="#2E7D32" text-anchor="middle" font-weight="bold">第6章</text>
+<text x="632" y="246" font-size="16.5" fill="#212121" text-anchor="middle" font-weight="normal">一次遅れ系を</text>
+<text x="632" y="268" font-size="16.5" fill="#212121" text-anchor="middle" font-weight="normal">自作 FMU にする</text>
+<rect x="538" y="316" width="188" height="40" rx="20" fill="white" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="632" y="342" font-size="15.5" fill="#17351A" text-anchor="middle" font-weight="bold">＋ 自作 FMU</text>
+<line x1="746" y1="196" x2="776" y2="196" stroke="#424242" stroke-width="3.5" marker-end="url(#arr)"/>
+<rect x="768" y="92" width="216" height="208" rx="16" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<circle cx="876" cy="128" r="21" fill="#2E7D32" stroke="none"/>
+<text x="876" y="136" font-size="22" fill="white" text-anchor="middle" font-weight="bold">4</text>
+<text x="876" y="182" font-size="30" fill="#17351A" text-anchor="middle" font-weight="bold">つなぐ</text>
+<text x="876" y="214" font-size="19" fill="#2E7D32" text-anchor="middle" font-weight="bold">第7章</text>
+<text x="876" y="246" font-size="16.5" fill="#212121" text-anchor="middle" font-weight="normal">FMU 同士を自作マスタで</text>
+<text x="876" y="268" font-size="16.5" fill="#212121" text-anchor="middle" font-weight="normal">連成させる</text>
+<rect x="782" y="316" width="188" height="40" rx="20" fill="white" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="876" y="342" font-size="15.5" fill="#17351A" text-anchor="middle" font-weight="bold">＋ 自作マスタ</text>
+<line x1="990" y1="196" x2="1020" y2="196" stroke="#424242" stroke-width="3.5" marker-end="url(#arr)"/>
+<rect x="1012" y="92" width="216" height="208" rx="16" fill="#A5D6A7" stroke="#2E7D32" stroke-width="2"/>
+<circle cx="1120" cy="128" r="21" fill="#2E7D32" stroke="none"/>
+<text x="1120" y="136" font-size="22" fill="white" text-anchor="middle" font-weight="bold">5</text>
+<text x="1120" y="182" font-size="30" fill="#17351A" text-anchor="middle" font-weight="bold">組み上げる</text>
+<text x="1120" y="214" font-size="19" fill="#2E7D32" text-anchor="middle" font-weight="bold">第8章</text>
+<text x="1120" y="246" font-size="16.5" fill="#212121" text-anchor="middle" font-weight="normal">モータ制御 SILS を</text>
+<text x="1120" y="268" font-size="16.5" fill="#212121" text-anchor="middle" font-weight="normal">完成させる</text>
+<rect x="1026" y="316" width="188" height="40" rx="20" fill="white" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="1120" y="342" font-size="15.5" fill="#17351A" text-anchor="middle" font-weight="bold">＋ 制御SW＋ハーネス</text>
+<text x="640" y="402" font-size="18" fill="#555555" text-anchor="middle" font-weight="normal">ゴールは第8章の SILS。各章で手に入れた部品が、そのまま完成形の部品になる</text>
+</svg>

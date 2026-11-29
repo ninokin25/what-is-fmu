@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="600" viewBox="0 0 1160 600" font-family="'Noto Sans CJK JP','Hiragino Sans',sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424242"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565C0"/></marker></defs>
+<rect x="0" y="0" width="1160" height="600" fill="white"/>
+<text x="580" y="50" font-size="27" fill="#212121" text-anchor="middle" font-weight="bold">FMU の中身：.fmu は ZIP パッケージ</text>
+<rect x="40" y="92" width="640" height="400" rx="18" fill="#F7F9F7" stroke="#2E7D32" stroke-width="2.5"/>
+<text x="64" y="128" font-size="22" fill="#17351A" text-anchor="start" font-weight="bold">example.fmu</text>
+<text x="656" y="128" font-size="16" fill="#555555" text-anchor="end" font-weight="normal">（ZIP 形式）</text>
+<rect x="64" y="148" width="592" height="76" rx="10" fill="white" stroke="#BDBDBD" stroke-width="1.5"/>
+<text x="84" y="180" font-size="18.5" fill="#212121" text-anchor="start" font-weight="bold">modelDescription.xml</text>
+<rect x="84" y="192" width="92" height="24" rx="12" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="130" y="209" font-size="13.5" fill="#17351A" text-anchor="middle" font-weight="bold">仕様書</text>
+<text x="192" y="209" font-size="15" fill="#212121" text-anchor="start" font-weight="normal">変数の一覧・型・causality（入出力/パラメータ）</text>
+<text x="470" y="180" font-size="13.5" fill="#555555" text-anchor="start" font-weight="normal">対応する FMI バージョンと方式（ME / CS）</text>
+<rect x="64" y="236" width="592" height="76" rx="10" fill="white" stroke="#BDBDBD" stroke-width="1.5"/>
+<text x="84" y="268" font-size="18.5" fill="#212121" text-anchor="start" font-weight="bold">binaries/x86_64-linux/*.so</text>
+<rect x="84" y="280" width="92" height="24" rx="12" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="130" y="297" font-size="13.5" fill="#17351A" text-anchor="middle" font-weight="bold">計算本体</text>
+<text x="192" y="297" font-size="15" fill="#212121" text-anchor="start" font-weight="normal">FMI API を実装したネイティブライブラリ</text>
+<text x="470" y="268" font-size="13.5" fill="#555555" text-anchor="start" font-weight="normal">プラットフォームごとにフォルダが分かれる</text>
+<rect x="64" y="324" width="592" height="76" rx="10" fill="white" stroke="#BDBDBD" stroke-width="1.5"/>
+<text x="84" y="356" font-size="18.5" fill="#212121" text-anchor="start" font-weight="bold">sources/（任意）</text>
+<rect x="84" y="368" width="92" height="24" rx="12" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="130" y="385" font-size="13.5" fill="#17351A" text-anchor="middle" font-weight="bold">ソースコード</text>
+<text x="192" y="385" font-size="15" fill="#212121" text-anchor="start" font-weight="normal">モデルの C ソースなど</text>
+<text x="470" y="356" font-size="13.5" fill="#555555" text-anchor="start" font-weight="normal">含めない配布も多い（知財保護）</text>
+<rect x="64" y="412" width="592" height="76" rx="10" fill="white" stroke="#BDBDBD" stroke-width="1.5"/>
+<text x="84" y="444" font-size="18.5" fill="#212121" text-anchor="start" font-weight="bold">resources/（任意）</text>
+<rect x="84" y="456" width="92" height="24" rx="12" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="130" y="473" font-size="13.5" fill="#17351A" text-anchor="middle" font-weight="bold">付属データ</text>
+<text x="192" y="473" font-size="15" fill="#212121" text-anchor="start" font-weight="normal">テーブルデータや設定ファイル</text>
+<text x="470" y="444" font-size="13.5" fill="#555555" text-anchor="start" font-weight="normal">PythonFMU ではモデルの .py がここに入る</text>
+<rect x="760" y="148" width="360" height="300" rx="14" fill="#ECECEC" stroke="#757575" stroke-width="2"/>
+<text x="940" y="188" font-size="21" fill="#212121" text-anchor="middle" font-weight="bold">インポータ（例：FMPy）</text>
+<text x="788" y="232" font-size="17" fill="#212121" text-anchor="start" font-weight="normal">1. XML を読んで入出力を知る</text>
+<text x="788" y="272" font-size="17" fill="#212121" text-anchor="start" font-weight="normal">2. バイナリをロードする</text>
+<text x="788" y="312" font-size="17" fill="#212121" text-anchor="start" font-weight="normal">3. FMI API で呼び出す</text>
+<text x="788" y="352" font-size="17" fill="#212121" text-anchor="start" font-weight="normal">　 setReal → doStep → getReal</text>
+<text x="940" y="392" font-size="14.5" fill="#555555" text-anchor="middle" font-weight="normal">受け取り側はこの手順で</text>
+<text x="940" y="416" font-size="14.5" fill="#555555" text-anchor="middle" font-weight="normal">モデルを「知り」、計算させる</text>
+<path d="M656,186 L752,220" stroke="#424242" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<path d="M656,274 L752,290" stroke="#424242" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<text x="580" y="540" font-size="18" fill="#555555" text-anchor="middle" font-weight="normal">ポイントは「仕様書（XML）」と「実行体（バイナリ）」が分かれていること（第2章）</text>
+<text x="580" y="570" font-size="16" fill="#555555" text-anchor="middle" font-weight="normal">だからこそ、作ったツールと違うツールでも FMU を受け取って実行できる</text>
+</svg>

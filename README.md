@@ -10,6 +10,10 @@ FMU（Functional Mock-up Unit）初学者向けのチュートリアルです。
 - Simulink や Modelica でモデルは作ったことがあるが、FMU として書き出したことはない人
 - Python の基礎（変数、関数、リスト程度）が分かる人
 
+## 学習ロードマップ
+
+![学習ロードマップ](docs/images/roadmap.svg)
+
 ## サンプル全体アーキテクチャ
 
 ![サンプル全体アーキテクチャ](docs/images/architecture.svg)
