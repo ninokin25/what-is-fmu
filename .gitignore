@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# what-is-fmu: downloaded FMUs and generated plots
+examples/*/fmu/
+examples/*/*.png
