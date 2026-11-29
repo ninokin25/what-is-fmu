@@ -20,7 +20,7 @@ FMU（Functional Mock-up Unit）初学者向けのチュートリアルです。
 | [第4章](docs/04-me-vs-cs.md) | ME と CS の違い | Model Exchange と Co-Simulation を実行して比較 |
 | [第5章](docs/05-parameters-and-io.md) | 入出力とパラメータ | 入力信号の与え方、ステップサイズと結果の関係 |
 | [第6章](docs/06-build-your-fmu.md) | 自作FMUを作る | PythonFMU で簡単なモデルを FMU 化する |
-| [第7章](docs/07-two-fmu-cosim.md) | 複数FMUの連成 | 自作マスタでプラントFMU＋コントローラFMUを回す（準備中） |
+| [第7章](docs/07-two-fmu-cosim.md) | 複数FMUの連成 | 自作マスタでプラントFMU＋コントローラFMUを回す |
 | [第8章](docs/08-mini-sils.md) | 仕上げ：モータ制御SILS | プラントFMU＋制御ロジック＋テストハーネス＋合否判定（準備中） |
 
 付録：[用語集](docs/glossary.md)
