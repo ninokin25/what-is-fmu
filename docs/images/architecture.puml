@@ -1,0 +1,51 @@
+@startuml
+' what-is-fmu サンプル全体アーキテクチャ
+' 再生成: plantuml -tsvg docs/images/architecture.puml
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam packageStyle rectangle
+
+title what-is-fmu サンプル全体アーキテクチャ
+
+legend top left
+  |= 色 |= 意味 |
+  |<#C8E6C9>| チュートリアルで作る部分（対応する章つき） |
+  |<#E8E8E8>| 既存ツール・提供物（作らない部分） |
+endlegend
+
+package "SILS（第8章の完成形）" {
+  [テストハーネス\nシナリオ実行・合否判定\n【第8章】] as Harness #C8E6C9
+  [制御ソフトウェア\nPI 制御（テスト対象）\n【第8章】] as CtrlSW #C8E6C9
+  [マスタ\n通信ステップ管理・信号の受け渡し\n【第7章で自作 / 第8章で利用】] as Master #C8E6C9
+  [モータプラント FMU\nMotorPlant（DC モータ）\n【第8章：PythonFMU で生成】] as MotorFMU #C8E6C9
+}
+
+package "ツール（作らない）" {
+  [FMPy\nFMU インポータ / 実行基盤] as FMPy #E8E8E8
+  [PythonFMU\nFMU オーサリング] as PyFMU #E8E8E8
+}
+
+package "第6・7章で作る FMU" {
+  [P 制御コントローラ FMU\nPController\n【第7章】] as PFMU #C8E6C9
+  [一次遅れプラント FMU\nFirstOrderLag\n【第6章】] as LagFMU #C8E6C9
+}
+
+package "学習用の提供 FMU（作らない）" {
+  [Reference FMUs\nBouncingBall / Feedthrough\n【第3〜5章で実行】] as RefFMU #E8E8E8
+}
+
+Harness --> CtrlSW : 目標値・シナリオ
+Harness --> Master : 実行を指示
+CtrlSW --> Master : 操作量 u（100 Hz 周期で計算）
+Master --> CtrlSW : 回転速度 ω
+Master --> MotorFMU : 電圧 u・外乱 d を設定し doStep
+MotorFMU --> Master : ω・θ を返す
+
+Master ..> LagFMU : 第7章の連成相手
+Master ..> PFMU : 第7章の連成相手
+FMPy ..> Master : 低レベル API を提供（第7・8章）
+FMPy ..> RefFMU : simulate_fmu で実行（第3〜5章）
+PyFMU ..> LagFMU : 生成（第6章）
+PyFMU ..> PFMU : 生成（第7章）
+@enduml

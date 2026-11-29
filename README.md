@@ -10,6 +10,12 @@ FMU（Functional Mock-up Unit）初学者向けのチュートリアルです。
 - Simulink や Modelica でモデルは作ったことがあるが、FMU として書き出したことはない人
 - Python の基礎（変数、関数、リスト程度）が分かる人
 
+## サンプル全体アーキテクチャ
+
+![サンプル全体アーキテクチャ](docs/images/architecture.svg)
+
+緑の部品がこのチュートリアルで作る部分です（対応する章つき）。詳しくは [アーキテクチャ図の説明](docs/architecture.md) を参照してください。
+
 ## 全体マップ
 
 | 章 | テーマ | 内容 |

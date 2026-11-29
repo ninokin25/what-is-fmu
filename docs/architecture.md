@@ -1,0 +1,29 @@
+# サンプル全体アーキテクチャ
+
+このチュートリアルで作るサンプルの全体図です。緑の部品が「チュートリアルで作る部分」で、それぞれ対応する章を示しています。グレーの部品は既存ツール・提供物で、作りません。
+
+![サンプル全体アーキテクチャ](images/architecture.svg)
+
+図のソースは [images/architecture.puml](images/architecture.puml)（PlantUML）です。再生成するには:
+
+```bash
+plantuml -tsvg docs/images/architecture.puml
+```
+
+## 部品と章の対応
+
+| 部品 | 種別 | 対応する章 | 実装場所 |
+|---|---|---|---|
+| Reference FMUs の実行 | 提供 FMU を使う | [第3章](03-run-first-fmu.md)〜[第5章](05-parameters-and-io.md) | `examples/ch03_bouncing_ball/` ほか |
+| 一次遅れプラント FMU (FirstOrderLag) | 自作 FMU | [第6章](06-build-your-fmu.md) | `examples/ch06_build_fmu/` |
+| P 制御コントローラ FMU (PController) | 自作 FMU | [第7章](07-two-fmu-cosim.md) | `examples/ch07_two_fmu_cosim/` |
+| マスタ（連成の実行役） | 自作コード | [第7章](07-two-fmu-cosim.md) | `examples/ch07_two_fmu_cosim/run.py` |
+| モータプラント FMU (MotorPlant) | 自作 FMU | [第8章](08-mini-sils.md) | `examples/ch08_mini_sils/` |
+| 制御ソフトウェア（PI 制御） | テスト対象ソフト | [第8章](08-mini-sils.md) | `examples/ch08_mini_sils/run.py` 内 |
+| テストハーネス | 自作コード | [第8章](08-mini-sils.md) | `examples/ch08_mini_sils/run.py` 内 |
+
+## 読み方
+
+- 第3〜5章は、提供 FMU を FMPy の `simulate_fmu` で実行し、「使う側」の基本を身につけます
+- 第6章で FMU を作る側に回り、第7章でマスタを自作して複数 FMU を連成させます
+- 第8章では、プラント FMU・マスタ・制御ソフトウェア・テストハーネスを組み合わせて SILS の完成形にします。実務の SILS でも、この4つの部品の分担は基本的に同じです
