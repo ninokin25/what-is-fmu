@@ -1,0 +1,25 @@
+# SIL Kit FMU Importer の設定ファイル（-c で渡す）
+# 書式は公式リポジトリ vectorgrp/sil-kit-fmu-importer の README に基づく
+Version: 2
+
+# FMU のステップサイズ [ns]（10 ms = 通信ステップ。run_fmpy.py の DT と合わせる）
+StepSize: 10000000
+
+# FMU パラメータの上書き（名前は modelDescription.xml の変数名と一致させる）
+Parameters:
+  - VariableName: capacity_kwh
+    Value: 40.0
+  - VariableName: soc_init
+    Value: 80.0
+
+# FMU 変数と SIL Kit の Topic の対応付け
+# 省略した変数は「変数名 = Topic 名」で自動的に Pub/Sub される
+VariableMappings:
+  - VariableName: torque_req
+    TopicName: TorqueRequest
+  - VariableName: vehicle_speed
+    TopicName: VehicleSpeed
+  - VariableName: soc
+    TopicName: BatterySoc
+  - VariableName: distance
+    TopicName: TripDistance

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="'Noto Sans CJK JP','Hiragino Sans',sans-serif">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424242"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565C0"/></marker>
+<marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EF6C00"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="720" fill="white"/>
+<text x="640" y="48" font-size="27" font-weight="bold" fill="#212121" text-anchor="middle">BEV サンプルを SIL Kit で動かす構成</text>
+<text x="640" y="78" font-size="16" fill="#616161" text-anchor="middle">FMU の作りは第8章と同じ。マスタ役だけが FMPy から SIL Kit ＋ FMU Importer に替わる</text>
+
+<!-- Top: registry / controller -->
+<rect x="240" y="100" width="360" height="64" rx="10" fill="#E8E8E8" stroke="#9E9E9E" stroke-width="1.5"/>
+<text x="420" y="126" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">① SIL Kit Registry</text>
+<text x="420" y="150" font-size="13.5" fill="#616161" text-anchor="middle">silkit://localhost:8500（参加者の接続先）</text>
+<rect x="680" y="100" width="360" height="64" rx="10" fill="#E8E8E8" stroke="#9E9E9E" stroke-width="1.5"/>
+<text x="860" y="126" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">④ System Controller</text>
+<text x="860" y="150" font-size="13.5" fill="#616161" text-anchor="middle">同期対象を列挙してシミュレーション開始</text>
+
+<!-- Middle frame -->
+<rect x="30" y="196" width="1220" height="300" rx="16" fill="none" stroke="#9E9E9E" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="1224" y="224" font-size="15" fill="#616161" text-anchor="end">SIL Kit シミュレーション（仮想時刻・10 ms ステップで全員が協調）</text>
+
+<!-- Driver -->
+<rect x="60" y="248" width="300" height="150" rx="12" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<text x="210" y="284" font-size="20" font-weight="bold" fill="#212121" text-anchor="middle">③ Driver Participant</text>
+<text x="210" y="310" font-size="14.5" fill="#424242" text-anchor="middle">自作・ネイティブ接続（C++）</text>
+<text x="210" y="336" font-size="14" fill="#424242" text-anchor="middle">トルクシナリオを publish</text>
+<text x="210" y="358" font-size="14" fill="#424242" text-anchor="middle">車速・SOC を subscribe して表示</text>
+<text x="210" y="384" font-size="13" fill="#616161" text-anchor="middle">driver_participant.cpp（骨格）</text>
+
+<!-- Importer -->
+<rect x="500" y="240" width="320" height="210" rx="12" fill="#FFF3E0" stroke="#EF6C00" stroke-width="2"/>
+<text x="660" y="272" font-size="20" font-weight="bold" fill="#212121" text-anchor="middle">② FMU Importer</text>
+<text x="660" y="296" font-size="14" fill="#424242" text-anchor="middle">公式ツール（Vector）</text>
+<rect x="525" y="310" width="270" height="76" rx="8" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="660" y="340" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">BevPlant.fmu</text>
+<text x="660" y="364" font-size="13.5" fill="#424242" text-anchor="middle">自作プラント（PythonFMU・FMI 2.0 CS）</text>
+<text x="660" y="410" font-size="13" fill="#616161" text-anchor="middle">bev_importer.yaml / Config.silkit.yaml</text>
+<text x="660" y="430" font-size="13" fill="#616161" text-anchor="middle">Importer が FMU を読み込み Participant 化</text>
+
+<!-- Observer note / plant outputs -->
+<rect x="920" y="248" width="300" height="150" rx="12" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<text x="1070" y="284" font-size="19" font-weight="bold" fill="#212121" text-anchor="middle">BEV プラントの物理</text>
+<text x="1070" y="312" font-size="14" fill="#424242" text-anchor="middle">駆動力 − 走行抵抗 → 加速度</text>
+<text x="1070" y="336" font-size="14" fill="#424242" text-anchor="middle">電力収支 → SOC の増減</text>
+<text x="1070" y="360" font-size="14" fill="#424242" text-anchor="middle">回生ブレーキで SOC が回復</text>
+<text x="1070" y="384" font-size="13" fill="#616161" text-anchor="middle">bev_plant.py（FMU の中身）</text>
+
+<!-- Data flow arrows -->
+<line x1="368" y1="290" x2="492" y2="290" stroke="#1565C0" stroke-width="3" marker-end="url(#arrB)"/>
+<text x="430" y="276" font-size="14.5" font-weight="bold" fill="#1565C0" text-anchor="middle">TorqueRequest</text>
+<text x="430" y="312" font-size="12.5" fill="#1565C0" text-anchor="middle">torque_req [Nm]</text>
+<path d="M492,356 L368,356" stroke="#1565C0" stroke-width="3" fill="none" marker-end="url(#arrB)"/>
+<text x="430" y="342" font-size="12.5" fill="#1565C0" text-anchor="middle">VehicleSpeed</text>
+<text x="430" y="378" font-size="12.5" fill="#1565C0" text-anchor="middle">BatterySoc ほか</text>
+<path d="M820,320 L912,320" stroke="#EF6C00" stroke-width="2.5" fill="none" marker-end="url(#arrO)"/>
+<text x="856" y="306" font-size="12.5" fill="#EF6C00" text-anchor="middle">FMU 内部</text>
+
+<!-- Registry connections -->
+<path d="M420,164 L420,190 L220,190 L220,240" stroke="#424242" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M600,164 L660,190 L660,232" stroke="#424242" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<text x="640" y="186" font-size="12.5" fill="#616161" text-anchor="middle">全 Participant が Registry に接続</text>
+
+<!-- Bottom: step flow -->
+<rect x="60" y="528" width="1160" height="104" rx="12" fill="#F3E5F5" stroke="#8E24AA" stroke-width="1.5"/>
+<text x="640" y="558" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">1 ステップ（10 ms）の流れ</text>
+<text x="640" y="586" font-size="14.5" fill="#424242" text-anchor="middle">Driver が TorqueRequest を publish → Importer が FMU に入力を投入 → doStep(10 ms) → 出力を publish → Driver が受け取る</text>
+<text x="640" y="612" font-size="13.5" fill="#616161" text-anchor="middle">時刻を進めるのは SIL Kit の仮想時刻同期。Importer は許可された分だけ FMU を進める</text>
+
+<text x="640" y="676" font-size="14" fill="#616161" text-anchor="middle">緑：作る部分　橙：公式ツール　グレー：既存の仕組み　紫：実行時の流れ</text>
+</svg>

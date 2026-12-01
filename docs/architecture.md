@@ -17,6 +17,7 @@ plantuml -tsvg docs/images/architecture.puml
 - [モータ制御SILS のデータフロー](images/sils-dataflow.svg)：第8章の信号の流れと周期（[第8章](08-mini-sils.md)）
 - [複数プラットフォーム対応のアーキテクチャ](images/multi-platform.svg)：1つのECUソフトを SIL Kit / VEOS 等で評価する層構造（[付録](appendix-multi-platform.md)）
 - [Glue Layer の自動生成フロー](images/generation-flow.svg)：Port Interface の正本から各基盤向けアダプタを生成する流れ（[付録](appendix-multi-platform.md)）
+- [BEV サンプルを SIL Kit で動かす構成](images/bev-silkit.svg)：FMU Importer 経由で BEV プラント FMU を参加させる構成と1ステップの流れ（[付録](appendix-multi-platform.md) 第7節）
 
 ## 部品と章の対応
 

@@ -1,0 +1,7 @@
+# SIL Kit 側の設定ファイル（FMU Importer の -s で渡す。デフォルト名もこれ）
+# Registry の URI を指定しない場合は silkit://localhost:8500 が使われる。
+# Importer のログは SIL Kit のロガー経由で出るため、Logging の指定が必須級。
+Logging:
+  Sinks:
+    - Type: Stdout
+      Level: Info

@@ -209,6 +209,223 @@ BSW / RTE / OS に強く依存するコードは、プラットフォームご�
 | その部品はプラント / 環境モデルか？ | FMU 化が第一候補（交換可能性が FMI の価値） |
 | バス表現（CAN フレーム等）がテストに必須か？ | 信号レベルの FMU だけでは足りない。バス層の扱いを別途決める |
 
+## 7. 実践：SIL Kit FMU Importer で環境を作る（プラント FMU の参加手順）
+
+ここまでの設計で「プラントだけ FMU Importer 経由」と書いた部分の、具体的な構築手順です。第8章のモータプラント FMU を SIL Kit のシミュレーションに参加させる場面を例にします。制御ソフトはネイティブ Participant のまま、という前提は変わりません。
+
+> この節の手順は Vector 公式の [sil-kit-fmu-importer](https://github.com/vectorgrp/sil-kit-fmu-importer) の README（2026-11-30 時点）に基づいています。**後半の BEV サンプルは、SIL Kit 5.0.8 ＋ FMU Importer 1.8.1（.NET 10）の実機環境で実際に動かして検証済みです**（結果は「SIL Kit 実機での検証結果」を参照）。要件（.NET のバージョン等）は更新されることがあるので、実施時は公式 README の最新版を確認してください。
+
+### 全体の構成
+
+```
+sil-kit-registry（最初に起動しておく）
+    ↕  silkit://localhost:8500（デフォルト）
+[ FmuImporter ] ── MotorPlant.fmu を Participant として参加させる
+[ 制御ソフト ] ── ネイティブ Participant（u を publish、ω を subscribe）
+[ sil-kit-system-controller ] ── 同期対象 Participant を列挙して開始
+```
+
+Importer はヘッドレスなツールで、対話操作はなく、起動時に渡す設定ファイルだけで振る舞いが決まります。
+
+### 手順 1：準備するもの
+
+| もの | 備考 |
+|---|---|
+| SIL Kit のリリースパッケージ | registry と system-controller が含まれる（GitHub の vectorgrp/sil-kit から取得） |
+| SIL Kit FMU Importer | ビルド済みのポータブルパッケージが配布されている。実行には .NET Runtime（README 現行版では .NET 10）が必要。自分でビルドも可能 |
+| 参加させたい FMU | **Co-Simulation 型のみ対応**（Importer はソルバを持たない）。FMI 2.0 / 3.0 両対応。第8章の MotorPlant は FMI 2.0 CS なので対象になる |
+
+### 手順 2：SIL Kit Registry を起動する
+
+Importer の起動前に、到達可能な Registry が動いている必要があります。
+
+```bash
+./sil-kit-registry --listen-uri 'silkit://0.0.0.0:8500'
+```
+
+Registry の URI を Importer 側の設定で指定しない場合、デフォルトの `silkit://localhost:8500` が使われます。
+
+### 手順 3：Importer の設定ファイルを作る（任意だが実務ではほぼ必須）
+
+`-c` で渡す YAML で、パラメータの上書き、変数名と Topic の対応付け、ステップサイズを指定します。
+
+```yaml
+# motor_plant_importer.yaml（例）
+Version: 2
+StepSize: 10000000          # ステップサイズ [ns]（この例では 10 ms）
+Parameters:
+  - VariableName: J         # FMU のパラメータ名
+    Value: 0.01             # デフォルト値を上書き
+VariableMappings:
+  - VariableName: u              # FMU の入力変数
+    TopicName: MotorVoltage      # SIL Kit 上の Topic 名（省略時は変数名がそのまま Topic 名）
+    # Transformation で係数・オフセット変換や型変換も指定できる
+```
+
+既定のマッピングは、**Input → DataSubscriber、Output / Independent → DataPublisher、Topic 名 ＝ 変数名** です。したがって相手 Participant と変数名が一致している単純な構成なら設定ファイルなしでも動きますが、名前を変えたい場合や、同名 Topic が衝突する場合（`Namespace` / `Instance` での切り分け、または VariableMappings での改名）は、このファイルで吸収します。これは第2節の「プラットフォーム別マッピング」を Importer の流儀で書いたものにあたります。
+
+あわせて、SIL Kit 側の設定ファイル（デフォルトは `Config.silkit.yaml`、Importer は `-s` で指定）には Registry の URI と `Logging` セクションを用意します。Importer のログは SIL Kit のロガー経由で出るため、Logging の指定がないと出力が見えません。
+
+### 手順 4：Importer を起動する
+
+```bash
+./FmuImporter -f ./MotorPlant.fmu -c ./motor_plant_importer.yaml -p MotorPlant
+```
+
+- `-f`（FMU のパス）が唯一の必須オプションです
+- `-p` は Participant 名（デフォルトは `sil-kit-fmu-importer`）。次の手順で System Controller に列挙する名前と一致させます
+- 同期モードは `--time-sync-mode` で `synchronized`（デフォルト）/ `unsynchronized` を選べます。同期の主導権はあくまで SIL Kit の仮想時刻同期側にあります（第4節）
+
+起動すると Importer が内部で Participant を作り、設定された Registry に接続します。
+
+### 手順 5：System Controller で同期シミュレーションを開始する
+
+同期モードで回す場合は、参加する Participant の名前を列挙して System Controller を起動します。
+
+```bash
+./sil-kit-system-controller "MotorPlant" "ControlSoftware"
+```
+
+あとは相手側 Participant（制御ソフト、テストハーネス）を起動すれば、Importer 経由のプラントとネイティブな制御ソフトが、同じ仮想時刻のうえで協調して動きます。これが結論部で述べた「公式想定の併用構成」の実物です。
+
+### つまずきポイント
+
+- **Model Exchange 型 FMU は参加させられない**：Importer はソルバを持たず CS 専用です。FMU を用意する側で CS として書き出してください
+- **Topic 名の衝突**：複数の FMU を参加させると変数名由来の Topic が衝突しがちです。VariableMappings での改名が第一選択で、`Namespace` / `Instance` は切り分け用です（公式 README でも性能への影響に触れられています）
+- **PythonFMU 製 FMU が読み込めない**：Importer は FMU 内の Python コードを実行するため、`LD_PRELOAD` で libpython を指定して Importer を起動しないと読み込めないことがあります。実機検証で実際に踏んだつまずきです。C で書いた FMU では不要です
+  ```bash
+  # libpython の場所を確認（例：.../lib/libpython3.12.so）
+  find "$(python3 -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))')" -name 'libpython*.so*'
+  LD_PRELOAD=<上のパス> ./FmuImporter -f ./fmu/BevPlant.fmu -c ./bev_importer.yaml -p BevPlant
+  ```
+- **ログが見えない**：SIL Kit 設定に Logging セクションがないと Importer の出力が出ません。エラーは Error レベルに1件出るので、まずここを確認します
+- **FMU の読み込みが遅い**：`--persist` で展開済み FMU を保持し、次回 `--use-persisted` で再利用できます
+
+### この節の実践編：簡易 BEV サンプルで通しで作る
+
+ここからは、上記の手順を **簡易 BEV（電気自動車）プラント** のサンプルで具体化します。サンプル一式は [`examples/appendix_bev_silkit/`](../examples/appendix_bev_silkit/) にあります。
+
+![BEV サンプルを SIL Kit で動かす構成](images/bev-silkit.svg)
+
+作るものは3つだけです。
+
+| 作るもの | ファイル | 役割 |
+|---|---|---|
+| BEV プラント FMU | `bev_plant.py` → `BevPlant.fmu` | 縦運動＋バッテリ SOC の最小プラント（PythonFMU、FMI 2.0 CS） |
+| Importer の設定 | `bev_importer.yaml` / `Config.silkit.yaml` | Topic 対応付け、ステップサイズ、パラメータ |
+| Driver Participant | `driver_participant.cpp`（骨格） | トルクシナリオの publish と、車速・SOC の subscribe・表示 |
+
+残り（SIL Kit 本体、Registry、System Controller、FMU Importer）は既存ツールで、作りません。
+
+### 変更前後：何が変わり、何が変わらないか
+
+第8章の SILS（FMPy マスタ構成）から、この BEV サンプルの SIL Kit 構成へ移すときの差分です。
+
+| 観点 | 変更前（第8章型） | 変更後（SIL Kit 型） | 変わらないもの |
+|---|---|---|---|
+| マスタ役 | 自作 Python スクリプト（FMPy） | SIL Kit の仮想時刻同期＋Importer | ― |
+| データ交換 | 同一プロセス内の関数呼び出し | Participant 間の Pub/Sub（プロセス間） | 信号の意味・単位・周期 |
+| FMU ファイル | `MotorPlant.fmu` を FMPy が読む | `BevPlant.fmu` を Importer が読む | **FMU の作り方と中身の作法**（第6・8章と同一） |
+| 入力の与え方 | スクリプトが `setReal` で直接投入 | Driver Participant が Topic に publish | 入力シナリオの形（時刻→値の表） |
+| 結果の観測 | スクリプト内の変数・グラフ | subscribe した Participant の表示・ログ | 合否判定の考え方（期待値との照合） |
+
+つまり移行で書き換えるのは「マスタと接続」だけで、FMU という部品の作り方はそのまま持ち越せます。これが第6〜8章で FMU を先に学んだことの効き目です。
+
+### BEV プラントの中身
+
+モデルは2本の式だけです。
+
+```
+駆動力      F = torque_req × 減速比(8.0) / 車輪半径(0.32 m)
+加速度      a = (F − 転がり抵抗 − 空気抵抗) / 車両質量(1500 kg)
+電力        P = F × 車速（駆動時は効率 0.90 で割り、回生時は 0.70 を掛ける）
+SOC の変化  dSOC/dt = −P / バッテリ容量(40 kWh)
+```
+
+| 種別 | 名前 | 単位 | 説明 |
+|---|---|---|---|
+| 入力 | `torque_req` | Nm | モータトルク要求。負値で回生ブレーキ |
+| 出力 | `vehicle_speed` | m/s | 車速 |
+| 出力 | `soc` | % | バッテリ残量 |
+| 出力 | `distance` | m | 走行距離 |
+| パラメータ | `mass` / `capacity_kwh` / `soc_init` | kg / kWh / % | デフォルト 1500 / 40 / 80 |
+
+FMU の内部では通信ステップを 10 ms 以下に刻んで積分しているので、通信ステップを変えても軌跡が大きく変わりません（第5章の「通信ステップは積分ステップではない」の実践）。
+
+### 再現手順（チェックポイント付き）
+
+**Step 0：FMU 単体で事前検証する（SIL Kit に載せる前に必ず）**
+
+```bash
+uv run --with pythonfmu python examples/appendix_bev_silkit/build.py
+uv run --with fmpy python examples/appendix_bev_silkit/run_fmpy.py
+```
+
+`run_fmpy.py` は、SIL Kit 側の Driver と同じトルクシナリオ（0-8 s：+250 Nm、8-18 s：+15 Nm、18-23 s：−120 Nm、23-30 s：0 Nm）を FMPy マスタで流すスクリプトです。✅ チェック：下の「結果の見方」の期待値表と一致すること。ここで合わないなら、問題は FMU 側にあります。SIL Kit 側を触る前に直してください。
+
+**Step 1〜5：SIL Kit 側を組む**
+
+前半の手順 1〜5（準備 → Registry 起動 → 設定ファイル → Importer 起動 → System Controller 起動）をそのまま使います。このサンプルでの対応は：
+
+- Importer の対象 FMU：`examples/appendix_bev_silkit/fmu/BevPlant.fmu`
+- Importer の設定：`-c bev_importer.yaml`（StepSize は 10 ms = `10000000` ns、Topic は TorqueRequest / VehicleSpeed / BatterySoc / TripDistance に改名）
+- Participant 名：`-p BevPlant` とし、System Controller の列挙は `"BevPlant" "Driver"` にする
+- Driver Participant：`driver_participant.cpp` の骨格を SIL Kit の C++ API でビルドしたもの
+
+✅ チェック（起動順序）：Registry → Importer と Driver（接続完了のログ）→ System Controller の順で、時刻が進み始めること。
+
+### 結果の見方
+
+期待値は Step 0 の事前検証での実測です（通信ステップ 10 ms）。
+
+| 時刻 | 車速 [km/h] | SOC [%] | 距離 [m] | 読み方 |
+|---|---|---|---|---|
+| 8 s（加速終了） | 114.5 | 79.38 | 129 | 250 Nm で約 115 km/h まで加速。SOC は 0.62 ポイント消費 |
+| 18 s（巡航終了） | 110.7 | 79.29 | 442 | 15 Nm では走行抵抗にわずかに負けて緩やかに減速 |
+| 23 s（回生終了） | 69.9 | **79.47** | 567 | −120 Nm で減速し、**SOC が 0.18 ポイント回復**（回生が見える） |
+| 30 s（惰行終了） | 65.1 | 79.47 | 698 | トルク 0 なので SOC は不変、抵抗だけで減速 |
+
+見るべきポイントは絶対値より **符号と転換点** です：
+
+- トルクが正の間は SOC が減り続け、回生フェーズでのみ SOC が増える
+- 車速の増減はトルクの符号転換（8 s / 18 s / 23 s）に遅れなく追随する
+- SIL Kit 上の値は、この表と **±数 km/h・±0.1 ポイント程度** に収まるのが目安。入力投入のタイミングが1ステップずれると軌跡がわずかにずれるため、完全一致は求めません。桁や符号が違う場合は次の節の対象です
+
+### SIL Kit 実機での検証結果
+
+2026-11-30 に、SIL Kit 5.0.8 ＋ FMU Importer 1.8.1（.NET 10）の環境でこの BEV サンプルを実際に動かし、仮想時間 30 秒を走らせました。Driver Participant から Step 0 と同じトルクシナリオを流した結果は次のとおりです。
+
+| 時刻 | 車速 [km/h] | SOC [%] | 距離 [m] | 期待値（FMPy）との差 |
+|---|---|---|---|---|
+| 8 s（加速終了） | 114.3 | — | — | −0.2 km/h（期待 114.5） |
+| 30 s（惰行終了） | 65.0 | 79.47 | 697 | −0.1 km/h・±0・−1 m（期待 65.1・79.47・698） |
+
+回生フェーズの SOC 回復も **+0.181 ポイント** で、期待値（+0.18）と一致しました。
+
+差分は開始時の 1 ステップ遅れ（最初の通信ポイントで入力がまだ届いていない）に由来するもので、想定内のずれです。上の「±数 km/h・±0.1 ポイント程度」という目安より、実際はさらに小さく収まりました。これで、この節の手順は実機で裏付けられたものになりました。
+
+### バグがあったときの修正オペレーション
+
+原則は2つ。**① 疑う順番は「FMU 単体 → 設定 → 接続 → 相手 Participant」**（Step 0 で切り分け済みなら FMU は無罪）。**② 直すのは正本・設定・テンプレート側で、生成物や FMU を直接いじらない**。
+
+| 症状 | 疑う層 | 確認方法 | 修正 |
+|---|---|---|---|
+| Importer が起動直後に落ちる | 接続 | Registry が起動しているか、URI（デフォルト `silkit://localhost:8500`）が一致しているか | Registry を先に起動する。URI は `Config.silkit.yaml` 側で揃える |
+| 時刻が進まない | 同期 | System Controller の列挙名と各 Participant 名（`-p`）が一致しているか | 名前を一致させて再起動 |
+| 車速がずっと 0 | 接続（Topic） | Importer 設定の `TopicName` と Driver 側の Topic 名が一致しているか。変数名が `modelDescription.xml` と一致しているか | `bev_importer.yaml` の VariableMappings を直す（FMU は作り直さない） |
+| 車速が約 3.6 倍／3.6 分の 1 になる | 設定（単位） | FMU は m/s、表示側が km/h 前提（または逆）になっていないか | VariableMappings の `Transformation` で `Factor: 3.6` のような線形変換を入れる。どちら側の単位に統一するかは Port Interface の正本で決める |
+| SOC が減らない／パラメータが効かない | 設定（パラメータ） | `Parameters` の `VariableName` の綴りが FMU のパラメータ名と一致しているか | 設定ファイルを直す。FMU のデフォルト値自体を変えたい場合だけ `bev_plant.py` を直して再ビルド |
+| 事前検証（FMPy）と軌跡が大きくずれる | 設定（ステップ） | Importer の `StepSize`（ns 単位。10 ms = `10000000`）と Driver のステップ周期が一致しているか | 両方を 10 ms に揃える。入力は通信ポイント間ホールドされる（ゼロ次ホールド）ので、周期が違うと別シナリオになる |
+| FMU が読み込めないと怒られる | FMU | Co-Simulation 型か（Importer は ME 型不可・ソルバなし）。PythonFMU 製の場合は実行環境に Python があるか。`LD_PRELOAD` で libpython を指定しているか（上の「つまずきポイント」参照） | CS で書き出し直す／実行環境に Python を用意する。PythonFMU 製なら `LD_PRELOAD=<libpython のパス>` を付けて Importer を起動する |
+
+修正後の再確認は、直した層だけをやり直すのではなく、**Step 0（単体）→ Importer 起動 → 全体実行** の順に短く回します。全体でしか再現しない問題に見えても、実際は設定1行のことが多いので、全体実行の前に単体で期待値表と照合する癖を付けるのが実務では効きます。
+
+### 実務での運用メモ
+
+- **FMU の差し替え**：プラント側の改修は「FMU を再ビルドしてファイルを差し替え、Step 0 の期待値表を更新」が1セット。Importer 設定と Driver は無変更で済むのが、この構成の狙いです
+- **設定の版管理**：`bev_importer.yaml` と `Config.silkit.yaml` は FMU 本体と一緒にバージョン管理します。「どの FMU × どの設定で回したか」が再現条件そのものです
+- **回帰チェック**：期待値表（車速・SOC・距離の4点）をそのまま合否基準にして、FMU や設定を変えるたびに Step 0 と全体実行で照合します。第8章のテストハーネスの考え方を、プラットフォーム側の運用に持ち込む形です
+
 ## まとめ
 
 - アプリ本体は1つ、プラットフォーム非依存に保つ
